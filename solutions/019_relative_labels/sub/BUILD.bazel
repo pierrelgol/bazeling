@@ -1,0 +1,31 @@
+# Label cheat sheet:
+#
+#     ":shared"            same package (also just "shared")
+#     "//app/server:main"  absolute: from the workspace root, any package
+#     "//app/server"       shorthand for "//app/server:server" (the target is
+#                          named like the last part of the path)
+#
+# There is no "../" in labels; to leave a package you spell the whole path.
+#
+# Here ":shared" means "the target named shared in THIS package", which is
+# exercises/019_relative_labels/sub. There is none. Bazel does not know that
+# either, so it first assumes you meant a source file called "shared", and
+# only complains when it cannot find one ("missing input file"). The target
+# you want lives in the parent package, whose :shared is not named after its
+# directory, so the shorthand will not help you here.
+
+genrule(
+    name = "copy",
+    srcs = ["//exercises/019_relative_labels:shared"],
+    outs = ["copy.txt"],
+    cmd = "cat $< > $@",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":copy.txt",
+    expected = "shared data\n",
+)

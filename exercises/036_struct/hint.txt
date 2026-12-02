@@ -1,0 +1,1 @@
+Fields of a struct are read with a dot, the way the line next to it already does.

@@ -1,0 +1,47 @@
+# Not every target makes sense everywhere: a Windows-only driver on a Mac, a
+# GPU kernel on a laptop. target_compatible_with lets a target say which
+# constraints a platform must have; on any other platform the target is
+# INCOMPATIBLE and Bazel quietly skips it, together with whatever depends on
+# it, when you build a pattern like //pkg/... . No red wall of errors for
+# something nobody could ever have built.
+#
+# We are on the default platform, where speed is "slow". :fast_only needs fast
+# hardware, so building it here blows up ("this needs fast hardware"). Declare
+# what it needs, so Bazel skips it instead of failing.
+
+constraint_setting(
+    name = "speed",
+    default_constraint_value = ":slow",
+)
+
+constraint_value(
+    name = "slow",
+    constraint_setting = ":speed",
+)
+
+constraint_value(
+    name = "fast",
+    constraint_setting = ":speed",
+)
+
+genrule(
+    name = "fast_only",
+    outs = ["fast_only.txt"],
+    cmd = "echo 'this needs fast hardware' >&2; exit 1",
+    target_compatible_with = [":fast"],
+)
+
+genrule(
+    name = "portable",
+    outs = ["portable.txt"],
+    cmd = "echo portable > $@",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":portable",
+    expected = "portable\n",
+)

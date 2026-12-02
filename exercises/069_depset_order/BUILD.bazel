@@ -1,0 +1,36 @@
+# The rules live in defs.bzl, and that is where the fix goes.
+load(":defs.bzl", "node", "report")
+
+node(name = "base")
+
+node(
+    name = "left",
+    deps = [":base"],
+)
+
+node(
+    name = "right",
+    deps = [":base"],
+)
+
+node(
+    name = "app",
+    deps = [
+        ":left",
+        ":right",
+    ],
+)
+
+report(
+    name = "link_order",
+    root = ":app",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":link_order",
+    expected = "app\nleft\nright\nbase\n",
+)

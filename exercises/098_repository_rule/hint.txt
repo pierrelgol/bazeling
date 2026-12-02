@@ -1,0 +1,1 @@
+Calling the imported rule looks like any rule call: its attributes are in defs.bzl (message is mandatory).

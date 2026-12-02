@@ -1,0 +1,32 @@
+# A genrule may declare several outputs. Then "$@" would be ambiguous, so use
+# $(location <file>) to get the path of one specific output (or input):
+#
+#     cmd = "echo a > $(location a.json) && echo b > $(location b.json)"
+#
+# Outputs in "outs" are a promise. If the command forgets one, the build fails
+# with "declared output ... was not created by genrule". Bazel does not shrug
+# and move on; a missing file is an error, not a surprise for later.
+
+genrule(
+    name = "pair",
+    outs = [
+        "left.txt",
+        "right.txt",
+    ],
+    cmd = "echo left > $(location left.txt) && echo right > $(location right.txt)",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check_left",
+    src = ":left.txt",
+    expected = "left\n",
+)
+
+file_content_test(
+    name = "check_right",
+    src = ":right.txt",
+    expected = "right\n",
+)

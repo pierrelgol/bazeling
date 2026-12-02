@@ -1,0 +1,29 @@
+# A dict comprehension builds a dict:  {key: value for item in items}.
+# Looping over a dict, though, yields only its keys. For keys and values
+# together, ask the dict for its pairs: .items() hands out (key, value) tuples
+# that "for a, b in ..." can unpack.
+#
+# LENGTHS is fine. LINES loops over the bare dict, so every pass tries
+# to unpack one key (a string) into two names. Bazel's error ("got 'string'
+# in sequence assignment") is that complaint in Starlark-speak. Fix the loop.
+
+NAMES = ["alpha", "beta", "gamma"]
+
+LENGTHS = {name: len(name) for name in NAMES}
+
+LINES = [name + "=" + str(size) for name, size in LENGTHS]
+
+genrule(
+    name = "lengths",
+    outs = ["lengths.txt"],
+    cmd = "printf '%s\\n' " + " ".join(LINES) + " > $@",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":lengths.txt",
+    expected = "alpha=5\nbeta=4\ngamma=5\n",
+)

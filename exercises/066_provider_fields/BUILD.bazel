@@ -1,0 +1,21 @@
+# The rules live in defs.bzl, and that is where the fix goes.
+load(":defs.bzl", "greeting", "reveal")
+
+greeting(
+    name = "hello",
+    message = "hello, providers",
+)
+
+reveal(
+    name = "revealed",
+    source = ":hello",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":revealed",
+    expected = "hello, providers\n",
+)

@@ -1,0 +1,1 @@
+ctx.attr holds Targets. Its plural-flavoured sibling, named after "files", holds the File objects.

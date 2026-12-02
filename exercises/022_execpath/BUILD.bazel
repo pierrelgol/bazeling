@@ -1,0 +1,35 @@
+# Bazel can print the path to a file in three flavours, and the wrong one gives
+# a baffling "No such file or directory":
+#
+#     $(execpath :t)  path from the action's working dir (the execroot).
+#                     Generated files live under bazel-out/<config>/bin/. This
+#                     is what a genrule cmd needs.
+#     $(rootpath :t)  path from the workspace root, with no bazel-out part. It
+#                     is the path the file has at RUNTIME (runfiles), not here.
+#     $(location :t)  asks Bazel to guess; in a genrule it means execpath.
+#
+# :make_script writes greet.sh and :run_script runs it. Source files happen to
+# have the same execpath and rootpath, which is why generated files are the
+# trap. Run it, read the error, and pick the flavour that exists on disk.
+
+genrule(
+    name = "make_script",
+    outs = ["greet.sh"],
+    cmd = "echo 'echo hello from a generated script' > $@",
+)
+
+genrule(
+    name = "run_script",
+    outs = ["out.txt"],
+    tools = [":make_script"],
+    cmd = "sh $(rootpath :make_script) > $@",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":out.txt",
+    expected = "hello from a generated script\n",
+)

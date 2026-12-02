@@ -1,0 +1,41 @@
+# The rules live in defs.bzl, and that is where the fix goes.
+load(":defs.bzl", "node", "scale")
+
+node(
+    name = "leaf",
+    weight = 4,
+)
+
+node(
+    name = "left",
+    weight = 2,
+    deps = [":leaf"],
+)
+
+node(
+    name = "right",
+    weight = 3,
+)
+
+node(
+    name = "app",
+    weight = 1,
+    deps = [
+        ":left",
+        ":right",
+    ],
+)
+
+scale(
+    name = "total",
+    root = ":app",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":total",
+    expected = "total=10\n",
+)

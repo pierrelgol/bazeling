@@ -1,0 +1,1 @@
+The script is a program the command runs, so it belongs in tools (a list of labels).

@@ -1,0 +1,30 @@
+# A genrule can build a tool and another genrule can run it: write a shell
+# script as the output, then list it in tools of the next genrule.
+#
+# There are two readers of every cmd. Bazel reads it first and expands its own
+# $(...) variables; the shell reads what is left. A bare $ is a Bazel matter
+# before it is a shell matter. Here the generated script should print its first
+# argument, but Bazel trips over the $ before the shell ever sees it. The error
+# message tells you what Bazel expected; exercise 006 has the cure.
+
+genrule(
+    name = "make_greeter",
+    outs = ["greeter.sh"],
+    cmd = "printf '#!/bin/sh\\necho \"Hello, $$1!\"\\n' > $@",
+)
+
+genrule(
+    name = "greet",
+    outs = ["greeting.txt"],
+    tools = [":make_greeter"],
+    cmd = "$(execpath :make_greeter) Bazel > $@",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":greeting.txt",
+    expected = "Hello, Bazel!\n",
+)

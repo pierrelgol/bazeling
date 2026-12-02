@@ -1,0 +1,1 @@
+Collect the unnamed keyword arguments in the signature, then spread them into the genrule call. Both use **.

@@ -1,0 +1,15 @@
+# Which package is this? Let the macro tell us. Fix macros.bzl.
+# (inner/BUILD.bazel calls the same macro from a sub-package.)
+
+load(":macros.bzl", "where_am_i")
+
+where_am_i(name = "here")
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":here.txt",
+    expected = "exercises/042_package_name\n",
+)

@@ -1,0 +1,1 @@
+Put template.txt next to the substitutions dict: every key must appear in the template exactly as written there.

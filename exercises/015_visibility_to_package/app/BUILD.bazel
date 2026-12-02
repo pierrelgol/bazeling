@@ -1,0 +1,18 @@
+# :report uses lib:token, whose visibility is not open to this package.
+# The fix lives in lib/BUILD.bazel; the explanation is at the top of it.
+
+genrule(
+    name = "report",
+    srcs = ["//exercises/015_visibility_to_package/lib:token"],
+    outs = ["report.txt"],
+    cmd = "cat $< > $@",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":report.txt",
+    expected = "granted\n",
+)

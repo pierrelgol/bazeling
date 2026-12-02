@@ -1,0 +1,37 @@
+# select() picks a value according to the build configuration. Each key is a
+# config_setting: a named condition such as "compilation_mode is opt". Exactly
+# one key must match. If none does you get: 'configurable attribute "cmd"
+# doesn't match this configuration. Would a default condition help?'
+#
+# Nobody passes flags here, so --compilation_mode has its default value, and
+# the condition called "fast" is meant to match that default. It asks for a
+# different mode, so no branch matches. Find out what the default is (bazel help
+# build lists every flag's default) and fix the condition.
+
+config_setting(
+    name = "fast",
+    values = {"compilation_mode": "fastbuild"},
+)
+
+config_setting(
+    name = "optimized",
+    values = {"compilation_mode": "opt"},
+)
+
+genrule(
+    name = "mode",
+    outs = ["mode.txt"],
+    cmd = select({
+        ":fast": "echo quick > $@",
+        ":optimized": "echo tuned > $@",
+    }),
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":mode",
+    expected = "quick\n",
+)

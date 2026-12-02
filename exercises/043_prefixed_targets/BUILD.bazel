@@ -1,0 +1,16 @@
+# Two calls to the same macro. Fix macros.bzl so they do not collide.
+
+load(":macros.bzl", "loud")
+
+loud(name = "first", text = "one")
+
+loud(name = "second", text = "two")
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":second.txt",
+    expected = "TWO\n",
+)

@@ -1,0 +1,31 @@
+# glob() can also leave files out, with patterns of its own:
+#
+#     glob(["*.csv"], exclude = ["scratch*.csv"])
+#
+# Handy for keeping scratch files, generated junk or test data out of a
+# bundle without deleting anything from the repository.
+#
+# :listing prints the names of the files in :shared, sorted. The secret_*
+# files must not be part of it, and they must stay in the repo: exclude them,
+# don't delete them.
+
+filegroup(
+    name = "shared",
+    srcs = glob(["*.csv"], exclude = ["secret*.csv"]),
+)
+
+genrule(
+    name = "listing",
+    srcs = [":shared"],
+    outs = ["listing.txt"],
+    cmd = "for f in $(SRCS); do basename $$f; done | sort > $@",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":listing.txt",
+    expected = "a.csv\nb.csv\n",
+)

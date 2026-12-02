@@ -1,0 +1,1 @@
+The error names the undeclared label. Which attribute lists the files a genrule reads?

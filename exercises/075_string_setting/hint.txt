@@ -1,0 +1,1 @@
+Add build_setting to the rule() call, with a string-typed config.* constructor and flag = True.

@@ -1,0 +1,42 @@
+# Chapter recap. A BUILD file may not contain "for" statements or "def", but a
+# list comprehension can call a rule once per item. That is how you stamp out
+# many similar targets without copy-paste:
+#
+#     [filegroup(name = "pack_" + s, srcs = [s + ".txt"]) for s in STEMS]
+#
+# The comprehension is only there for its side effect (each call declares a
+# target); the list it builds is thrown away. Bazel's own error message calls
+# this the "last resort", but for rule calls it is the usual idiom.
+#
+# Strings come with handy methods: "a,b".split(","), word.capitalize(),
+# "-".join(list), s.replace(), s.startswith(), s.strip()...
+#
+# Below, the loop is written as a statement, which BUILD files reject. Rewrite
+# it so Bazel accepts it; the "all" target below should be fine as it is.
+
+WORDS = "alpha,beta,gamma".split(",")
+
+[
+    genrule(
+        name = "word_" + word,
+        outs = [word + ".txt"],
+        cmd = "echo " + word.capitalize() + " > $@",
+    )
+    for word in WORDS
+]
+
+genrule(
+    name = "all",
+    srcs = [":word_" + word for word in WORDS],
+    outs = ["all.txt"],
+    cmd = "cat $(SRCS) > $@",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":all.txt",
+    expected = "Alpha\nBeta\nGamma\n",
+)

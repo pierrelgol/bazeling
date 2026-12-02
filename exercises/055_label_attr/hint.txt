@@ -1,0 +1,1 @@
+attr.label has an allow_... argument for source files; pick the one that means exactly one file.

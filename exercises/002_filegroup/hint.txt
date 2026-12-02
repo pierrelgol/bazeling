@@ -1,0 +1,1 @@
+The check shows two lines, but only one file is listed in srcs. line2.txt is in this directory.

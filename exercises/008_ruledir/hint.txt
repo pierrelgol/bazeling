@@ -1,0 +1,1 @@
+The file has to be written inside the package's output directory. $(RULEDIR) is its path; add it in front of the file name.

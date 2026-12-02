@@ -1,0 +1,1 @@
+Source files need sharing too. Which function in lib/BUILD.bazel names files to share?

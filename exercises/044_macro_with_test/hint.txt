@@ -1,0 +1,1 @@
+Inside message(), after the genrule, declare the loaded test rule; derive its name and src from name.

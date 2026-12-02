@@ -1,0 +1,28 @@
+# A genrule reads the input files listed in "srcs". Anything not listed simply
+# does not exist for the command: Bazel runs it in a sandbox holding only the
+# declared inputs. That is the trick that lets Bazel know exactly when to
+# rerun something (and lets it run on a different machine).
+#
+# In "cmd" you can write:
+#   $<   the path of the single input (valid with exactly one src)
+#   $@   the path of the single output
+#
+# This genrule wants to shout the contents of name.txt but never said it
+# needs the file. Bazel will complain: variable '$<' : no input file.
+# Declare the input so the command has something to read.
+
+genrule(
+    name = "shout",
+    srcs = ["name.txt"],
+    outs = ["shout.txt"],
+    cmd = "tr a-z A-Z < $< > $@",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":shout.txt",
+    expected = "BAZEL\n",
+)

@@ -1,0 +1,4 @@
+//exercises/087_query_deps:app
+//exercises/087_query_deps:core
+//exercises/087_query_deps:lib_a
+//exercises/087_query_deps:lib_b

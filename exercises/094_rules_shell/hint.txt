@@ -1,0 +1,1 @@
+bazel_dep needs a module name and a version. Browse registry.bazel.build for rules_shell; this course was tested with 0.8.0.

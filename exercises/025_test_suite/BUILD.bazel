@@ -1,0 +1,41 @@
+load("//internal:check.bzl", "file_content_test")
+
+# test_suite gives a group of tests one name, so "bazel test :smoke" runs them all:
+#
+#     test_suite(name = "smoke", tests = [":login_test", ":logout_test"])
+#
+# Both tests below are tagged "manual", which keeps them out of wildcard
+# builds like //... (exercise 026 digs into that). A test_suite, though, names
+# its tests explicitly, so it can still reach them.
+#
+# Right now the runner says "No test targets were found": the wildcard skipped
+# both tests and nothing else asks for them. The check at the bottom is built
+# for a suite called "check" holding both. Write it.
+
+genrule(
+    name = "data",
+    outs = ["data.txt"],
+    cmd = "echo 42 > $@",
+)
+
+genrule(
+    name = "text",
+    outs = ["text.txt"],
+    cmd = "echo hello > $@",
+)
+
+file_content_test(
+    name = "data_test",
+    src = ":data.txt",
+    expected = "42\n",
+    tags = ["manual"],
+)
+
+file_content_test(
+    name = "text_test",
+    src = ":text.txt",
+    expected = "hello\n",
+    tags = ["manual"],
+)
+
+# Write the test_suite here.

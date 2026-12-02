@@ -1,0 +1,1 @@
+native.package_name() returns the package of the BUILD file being evaluated; build the echo command from it.

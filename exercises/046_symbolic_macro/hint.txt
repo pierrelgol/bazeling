@@ -1,0 +1,1 @@
+Each key in attrs is an argument name, each value its type. text holds a string, and callers must provide it.

@@ -1,0 +1,35 @@
+# The rules live in defs.bzl, and that is where the work goes.
+load(":defs.bzl", "tag_report", "tagged")
+
+tagged(
+    name = "fast",
+    tag = "fast",
+)
+
+tagged(
+    name = "safe",
+    tag = "safe",
+)
+
+tagged(
+    name = "product",
+    tag = "product",
+    deps = [
+        ":fast",
+        ":safe",
+    ],
+)
+
+tag_report(
+    name = "tags",
+    root = ":product",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":tags",
+    expected = "fast\nproduct\nsafe\n",
+)

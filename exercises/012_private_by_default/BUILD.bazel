@@ -1,0 +1,18 @@
+# :report depends on a target in lib/, which is private for now.
+# The fix lives in lib/BUILD.bazel; the explanation is at the top of it.
+
+genrule(
+    name = "report",
+    srcs = ["//exercises/012_private_by_default/lib:message"],
+    outs = ["report.txt"],
+    cmd = "cat $< > $@",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":report.txt",
+    expected = "visible now\n",
+)

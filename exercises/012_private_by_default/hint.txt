@@ -1,0 +1,1 @@
+Open lib/BUILD.bazel: :message needs a visibility attribute saying who may depend on it.

@@ -1,0 +1,1 @@
+":x" only ever means "in the same package". For another package, spell out //path/to/package:x from the workspace root.

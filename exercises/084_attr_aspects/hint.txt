@@ -1,0 +1,1 @@
+attr_aspects takes attribute names as strings; the node rule's dependency attribute is visible in BUILD.bazel.

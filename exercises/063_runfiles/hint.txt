@@ -1,0 +1,1 @@
+ctx.runfiles(files = [...]) makes the bundle; DefaultInfo has a parameter that takes it.

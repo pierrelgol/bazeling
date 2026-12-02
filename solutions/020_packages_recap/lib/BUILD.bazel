@@ -1,0 +1,16 @@
+# Chapter two recap: packages, visibility, glob.
+#
+# The app package (../app) lists the markdown files of this package through a
+# filegroup called "docs". It does not exist yet. Write it here:
+#   - it holds the .md files that sit directly in this directory,
+#   - except draft.md (unfinished; do not ship it),
+#   - and other packages must be allowed to use it.
+#
+# (old/legacy.md is in a subdirectory without its own BUILD file: it is part
+# of this package, and the app deliberately does not want it.)
+
+filegroup(
+    name = "docs",
+    srcs = glob(["*.md"], exclude = ["draft.md"]),
+    visibility = ["//visibility:public"],
+)

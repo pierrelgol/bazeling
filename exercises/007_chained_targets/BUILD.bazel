@@ -1,0 +1,32 @@
+# Bazel builds a graph: when one target needs another's output, you say so in
+# "srcs" with the other target's label, and Bazel works out the order and only
+# reruns what actually changed. Edit :lower's echo and :upper reruns; touch
+# neither and nothing runs at all.
+#
+# $(location :label) is the path of that other target's output. But it only
+# resolves for things you declared as inputs. Otherwise you get the error
+# "not a declared prerequisite of this rule": Bazel will not let a command
+# read a file it never heard about.
+#
+# :upper should shout whatever :lower says (lower, upper; we crack ourselves up).
+
+genrule(
+    name = "lower",
+    outs = ["lower.txt"],
+    cmd = "echo chain > $@",
+)
+
+genrule(
+    name = "upper",
+    outs = ["upper.txt"],
+    cmd = "tr a-z A-Z < $(location :lower) > $@",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":upper.txt",
+    expected = "CHAIN\n",
+)

@@ -1,0 +1,28 @@
+# The rules live in defs.bzl, and that is where the fix goes.
+load(":defs.bzl", "node", "report")
+
+node(name = "leaf")
+
+node(
+    name = "middle",
+    deps = [":leaf"],
+)
+
+node(
+    name = "top",
+    deps = [":middle"],
+)
+
+report(
+    name = "all_names",
+    root = ":top",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":all_names",
+    expected = "leaf\nmiddle\ntop\n",
+)

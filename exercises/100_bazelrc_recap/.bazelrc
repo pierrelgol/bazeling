@@ -1,0 +1,13 @@
+# Recap time! Typing the same flags on every command gets old, so Bazel reads
+# .bazelrc files. Each line is a command name followed by flags:
+#     build --jobs=4          applies to every build (test and run count too)
+#     build:ci --keep_going   defines a named config, switched on by --config=ci
+# That second kind is a bundle that does nothing until somebody asks for it,
+# either on the command line (bazel test --config=ci) or from another line.
+#
+# Below, "shout" is defined and BUILD.bazel's select() reacts to its flag, yet
+# 'bazel test //...' still sees the quiet default: nobody switched it on, so
+# the tests print "hello" instead of "HELLO". Make plain 'bazel test //...'
+# shout, no flags typed.
+
+build:shout --define=greeting=shout

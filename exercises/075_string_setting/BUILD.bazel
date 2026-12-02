@@ -1,0 +1,21 @@
+# The rules live in defs.bzl, and that is where the fix goes.
+load(":defs.bzl", "flavor", "scoop")
+
+flavor(
+    name = "flavor",
+    build_setting_default = "vanilla",
+)
+
+scoop(
+    name = "cone",
+    setting = ":flavor",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":cone",
+    expected = "vanilla\n",
+)

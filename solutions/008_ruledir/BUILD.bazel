@@ -1,0 +1,27 @@
+# Bazel does not run your command in the package's output folder. It runs it
+# from the root of the sandbox, and the output it expects is then looked for
+# at bazel-bin/<package>/report.txt. A bare "report.txt" lands in the wrong place,
+# and the build fails with "declared output ... was not created".
+#
+# $@ already spells out the right path for a single output. For tools that
+# take a whole output directory, or write several files, there is
+# $(RULEDIR): the output directory of the current package. For example:
+#
+#     cmd = "mytool --out_dir=$(RULEDIR)"
+#
+# Here the command writes its file in the wrong place. Point it at the right one.
+
+genrule(
+    name = "into_dir",
+    outs = ["report.txt"],
+    cmd = "echo done > $(RULEDIR)/report.txt",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":report.txt",
+    expected = "done\n",
+)

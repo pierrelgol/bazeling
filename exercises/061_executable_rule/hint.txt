@@ -1,0 +1,1 @@
+DefaultInfo has a parameter named executable, and the error message quotes it.

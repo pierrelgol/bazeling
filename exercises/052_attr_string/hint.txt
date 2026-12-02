@@ -1,0 +1,1 @@
+rule() accepts an attrs dict: attribute name on the left, attribute type on the right.

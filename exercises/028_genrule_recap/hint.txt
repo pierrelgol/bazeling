@@ -1,0 +1,1 @@
+Four attributes: srcs from a glob, tools for the script, outs, and a cmd using $(execpath ...) and $(SRCS).

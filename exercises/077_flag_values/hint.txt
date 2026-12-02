@@ -1,0 +1,1 @@
+values is for Bazel's own flags. A setting you defined yourself goes in a different attribute of config_setting, keyed by label.

@@ -1,0 +1,15 @@
+# The check below runs :hello_test, which the message() macro is supposed to
+# create. Finish the macro in macros.bzl.
+
+load(":macros.bzl", "message")
+
+message(
+    name = "hello",
+    text = "hi there",
+)
+
+# ---- Do not edit below this line ----
+test_suite(
+    name = "check",
+    tests = [":hello_test"],
+)

@@ -1,0 +1,1 @@
+Same shape as the report rule in 070, plus the sort; do not forget what DefaultInfo must list.

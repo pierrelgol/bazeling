@@ -1,0 +1,15 @@
+genrule(
+    name = "copy",
+    srcs = ["@generated//:message.txt"],
+    outs = ["copy.txt"],
+    cmd = "cp $< $@",
+)
+
+# ---- Do not edit below this line ----
+load(":check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":copy.txt",
+    expected = "made at fetch time\n",
+)

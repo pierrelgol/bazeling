@@ -1,0 +1,1 @@
+$< needs exactly one file in srcs. Which file does the command read?

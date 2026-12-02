@@ -1,0 +1,1 @@
+attr takes the attribute name, a regex for its value, then the set to filter. Tags are the attribute here.

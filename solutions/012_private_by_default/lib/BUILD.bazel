@@ -1,0 +1,21 @@
+# Targets are PRIVATE by default: only their own package may depend on them.
+# Another package that tries gets "not visible from". That is a feature: it
+# keeps your internals internal, so you can reshuffle them without breaking
+# strangers.
+#
+# To let others in, a target lists who may use it, with "visibility":
+#
+#     genrule(
+#         name = "croissant",
+#         ...
+#         visibility = ["//visibility:public"],   # everybody in the workspace
+#     )
+#
+# :report (in the parent package) wants :message from here. Let it in.
+
+genrule(
+    name = "message",
+    outs = ["message.txt"],
+    cmd = "echo 'visible now' > $@",
+    visibility = ["//visibility:public"],
+)

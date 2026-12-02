@@ -1,0 +1,10 @@
+load("//exercises/042_package_name:macros.bzl", "where_am_i")
+load("//internal:check.bzl", "file_content_test")
+
+where_am_i(name = "here")
+
+file_content_test(
+    name = "check",
+    src = ":here.txt",
+    expected = "exercises/042_package_name/inner\n",
+)

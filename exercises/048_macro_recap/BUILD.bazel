@@ -1,0 +1,15 @@
+load(":macros.bzl", "report")
+
+report(
+    name = "words",
+    words = ["cache", "bazel", "action"],
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":words.txt",
+    expected = "action\nbazel\ncache\n",
+)

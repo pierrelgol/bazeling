@@ -1,0 +1,24 @@
+# Constants are plain variables. Together with string concatenation they keep
+# BUILD files free of copy-pasted values: change the version once, every target
+# follows.
+#
+# This BUILD file loads VERSION from constants.bzl and the error says the file
+# has no such symbol, even though it clearly has something close. The cause and
+# the fix both live in constants.bzl, so edit only that file.
+
+load(":constants.bzl", "VERSION")
+
+genrule(
+    name = "version",
+    outs = ["version.txt"],
+    cmd = "echo 'bazel-" + VERSION + "' > $@",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":version.txt",
+    expected = "bazel-9.3.3\n",
+)

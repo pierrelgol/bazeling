@@ -1,0 +1,1 @@
+Run bazel cquery on deps(...) yourself, then narrow it: kind() picks files, filter() picks labels by regex.

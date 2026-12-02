@@ -1,0 +1,26 @@
+# The rules live in defs.bzl, and that is where the fix goes.
+load(":defs.bzl", "flavor", "scoop", "topped")
+
+flavor(
+    name = "flavor",
+    build_setting_default = "vanilla",
+)
+
+scoop(
+    name = "plain_scoop",
+    setting = ":flavor",
+)
+
+topped(
+    name = "topped_scoop",
+    deps = [":plain_scoop"],
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":topped_scoop",
+    expected = "vanilla+sprinkles\n",
+)

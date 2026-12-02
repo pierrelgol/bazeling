@@ -1,0 +1,1 @@
+Bazel read $who as one of its own variables. Double the dollar to hand it to the shell.

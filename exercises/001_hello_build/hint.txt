@@ -1,0 +1,1 @@
+Bazel says the genrule has no 'name' attribute. Add name = "hello", on its own line before outs.

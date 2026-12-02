@@ -1,0 +1,1 @@
+Generated files live under bazel-out/, and only one of the two flavours includes that part.

@@ -1,0 +1,17 @@
+# :index lists the docs offered by lib/. The work is in lib/BUILD.bazel.
+
+genrule(
+    name = "index",
+    srcs = ["//exercises/020_packages_recap/lib:docs"],
+    outs = ["index.txt"],
+    cmd = "for f in $(SRCS); do basename $$f; done | sort > $@",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":index.txt",
+    expected = "intro.md\nusage.md\n",
+)

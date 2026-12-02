@@ -1,0 +1,1 @@
+Run your query by hand and compare with the '-' lines. One printed line is unwanted: take it out of the set with a set operator.

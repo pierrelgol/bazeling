@@ -1,0 +1,22 @@
+# :all_three needs three targets from lib/, all private for now.
+# The fix lives in lib/BUILD.bazel; the explanation is at the top of it.
+
+genrule(
+    name = "all_three",
+    srcs = [
+        "//exercises/013_default_visibility/lib:one",
+        "//exercises/013_default_visibility/lib:two",
+        "//exercises/013_default_visibility/lib:three",
+    ],
+    outs = ["all_three.txt"],
+    cmd = "cat $(SRCS) > $@",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":all_three.txt",
+    expected = "1\n2\n3\n",
+)

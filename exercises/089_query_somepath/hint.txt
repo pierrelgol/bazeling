@@ -1,0 +1,1 @@
+somepath(from, to): both arguments are labels. Which one is the dependent, which the dependency?

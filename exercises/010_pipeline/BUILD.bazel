@@ -1,0 +1,26 @@
+# Chapter one recap: build a three-step pipeline, each step reading the last.
+#
+#   words.txt --(:sorted)--> sorted.txt --(:numbered)--> numbered.txt
+#
+# :sorted is done. :numbered is missing: write the genrule that prefixes each
+# line of sorted.txt with its line number, in the format the check expects.
+# Shell tip: awk '{print NR": "$0}' prints lines like that (mind the dollar;
+# remember chapter one's golden rule about dollars).
+
+genrule(
+    name = "sorted",
+    srcs = ["words.txt"],
+    outs = ["sorted.txt"],
+    cmd = "sort $< > $@",
+)
+
+# Write the :numbered genrule here.
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":numbered.txt",
+    expected = "1: action\n2: bazel\n3: cache\n",
+)

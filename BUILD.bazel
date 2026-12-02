@@ -1,0 +1,6 @@
+load("//internal:runner.bzl", "bazeling_runner")
+
+bazeling_runner(
+    name = "bazeling",
+    src = "//internal:runner.sh",
+)

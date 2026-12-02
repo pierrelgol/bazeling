@@ -1,0 +1,1 @@
+Run bazel help build and look at --compilation_mode: its default is the value :fast should ask for.

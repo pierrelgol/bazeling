@@ -1,0 +1,20 @@
+# exclaim() lives in text.bzl, which is where the fix goes. The error you see
+# here comes from the call below: exclaim() gave back something that cannot be
+# glued onto a string.
+
+load(":text.bzl", "exclaim")
+
+genrule(
+    name = "shout",
+    outs = ["shout.txt"],
+    cmd = "echo '" + exclaim("hello bazel") + "' > $@",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":shout.txt",
+    expected = "HELLO BAZEL!\n",
+)

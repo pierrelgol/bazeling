@@ -1,0 +1,1 @@
+Check run_shell's parameters for the one that lists the files the command reads.

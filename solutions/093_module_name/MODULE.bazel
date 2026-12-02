@@ -1,0 +1,19 @@
+# Chapter "Modules". With Bzlmod every Bazel project is a *module*, described
+# by the MODULE.bazel at its root. This directory is a tiny workspace of its
+# own: the runner cd's in here and runs 'bazel test //...' (a fresh Bazel
+# server, so the first run is slow; be patient, it is brewing).
+#
+# module() gives the module its identity: a name, and a version that others
+# use when they depend on yours. Version matters at scale: if two dependencies
+# ask for different versions of the same module, Bazel picks the highest one
+# requested. A module with no version is fine as the root of your own project
+# and awkward for anything you want others to consume.
+#
+# BUILD files can read both values back with module_name() and
+# module_version(); the genrule here prints them. Right now the version is
+# empty, so the output is "demo " and the check below frowns.
+
+module(
+    name = "demo",
+    version = "1.0.0",
+)

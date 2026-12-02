@@ -1,0 +1,21 @@
+# We want the verbose setting on by default. The type of its default is wrong.
+load(":defs.bzl", "report", "verbose")
+
+verbose(
+    name = "verbose",
+    build_setting_default = True,
+)
+
+report(
+    name = "status",
+    setting = ":verbose",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":status",
+    expected = "verbose=True\n",
+)

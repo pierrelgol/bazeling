@@ -1,0 +1,40 @@
+# Welcome to Bazeling! Pull up a chair; the build is about to get interesting.
+#
+# The deal: every exercise is a small, deliberately broken Bazel build. Read the
+# comment, fix the broken spot, run
+#
+#     bazel run //:bazeling
+#
+# and it tells you whether you may move on. Bazel's own error messages are the
+# main clue (they are terse but honest), and hint.txt has a nudge if you get
+# stuck. Everything under the "Do not edit" line is the check; leave it alone.
+#
+# Day-one vocabulary: a BUILD.bazel file describes "targets", and the directory
+# holding it is a "package". Targets are made by calling a "rule". The rule
+# "genrule" runs a shell command:
+#
+#     genrule(
+#         name = "greeting",
+#         outs = ["greeting.txt"],
+#         cmd = "echo hi > $@",
+#     )
+#
+# "outs" lists the files the command must produce; "$@" is the path of the
+# single output. And "name" is how everyone else (including the check below)
+# refers to a target. Here the genrule is perfectly nice but nameless, so
+# Bazel refuses to even read this file. Give it what it needs.
+
+genrule(
+    name = "hello",
+    outs = ["hello.txt"],
+    cmd = "echo 'Hello, Bazel!' > $@",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":hello.txt",
+    expected = "Hello, Bazel!\n",
+)

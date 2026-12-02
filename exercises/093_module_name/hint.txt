@@ -1,0 +1,1 @@
+module() accepts a version keyword; the check at the bottom of BUILD.bazel shows what it must print.

@@ -1,0 +1,1 @@
+outputs names the settings you may set; the one you return must be there, and it is the same label as in inputs.

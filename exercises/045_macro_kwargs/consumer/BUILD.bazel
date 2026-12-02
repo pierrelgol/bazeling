@@ -1,0 +1,7 @@
+genrule(
+    name = "copy",
+    srcs = ["//exercises/045_macro_kwargs:note"],
+    outs = ["copy.txt"],
+    cmd = "cp $< $@",
+    visibility = ["//visibility:public"],
+)

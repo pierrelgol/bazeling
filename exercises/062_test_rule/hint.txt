@@ -1,0 +1,1 @@
+rule() has a test flag that replaces the executable one: a test rule is executable by definition.

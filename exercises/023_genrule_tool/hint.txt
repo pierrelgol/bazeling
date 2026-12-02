@@ -1,0 +1,1 @@
+Read the error: it names the character Bazel objects to and how to hand it to the shell untouched.

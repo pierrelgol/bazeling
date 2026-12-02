@@ -1,0 +1,33 @@
+# glob() collects files by pattern so you don't list them by hand (and don't
+# forget the new one someone adds next week):
+#
+#     glob(["*.png"])       # .png files in THIS directory only
+#     glob(["**/*.png"])    # ... plus every subdirectory, at any depth
+#
+# A single "*" never crosses a "/". Subdirectories that have their own
+# BUILD.bazel are other packages and are never included, with or without "**".
+#
+# :notes should gather all three .csv files in and below this directory, and
+# :count counts them. Today it sees only one, because a quiet "*" is not
+# going to dig through docs/ for you. (ignored.md is not a .csv; leave it be.)
+
+filegroup(
+    name = "notes",
+    srcs = glob(["**/*.csv"]),
+)
+
+genrule(
+    name = "count",
+    srcs = [":notes"],
+    outs = ["count.txt"],
+    cmd = "echo $(SRCS) | wc -w | tr -d ' ' > $@",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":count.txt",
+    expected = "3\n",
+)

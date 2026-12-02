@@ -1,0 +1,31 @@
+# $< is only for the lonely case of exactly one input. Hand Bazel three files
+# and it refuses to guess which one you meant: "more than one input file".
+#
+# For the general case there are two "Make variables":
+#   $(SRCS)   all input paths, separated by spaces
+#   $(OUTS)   all output paths, separated by spaces
+#
+# Bazel expands these before the shell ever sees the command, which is why they
+# look like shell syntax but are not.
+#
+# :count should count the lines of a.txt, b.txt and c.txt together.
+
+genrule(
+    name = "count",
+    srcs = [
+        "a.txt",
+        "b.txt",
+        "c.txt",
+    ],
+    outs = ["count.txt"],
+    cmd = "cat $(SRCS) | wc -l | tr -d ' ' > $@",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":count.txt",
+    expected = "3\n",
+)

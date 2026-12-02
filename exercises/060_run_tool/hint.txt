@@ -1,0 +1,1 @@
+attr.label has two arguments for this: one says "runnable", the other picks the exec or target side.

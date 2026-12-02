@@ -1,0 +1,19 @@
+# :note is only visible to ./consumer, so the macro must let the visibility
+# argument through. Fix macros.bzl.
+
+load(":macros.bzl", "note")
+
+note(
+    name = "note",
+    text = "shared note",
+    visibility = ["//exercises/045_macro_kwargs/consumer:__pkg__"],
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = "//exercises/045_macro_kwargs/consumer:copy.txt",
+    expected = "shared note\n",
+)

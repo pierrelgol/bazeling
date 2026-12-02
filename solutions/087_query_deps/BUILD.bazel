@@ -1,0 +1,61 @@
+# Welcome to the Query chapter. 'bazel query' answers questions about the graph
+# of targets WITHOUT building anything: "what does this need?", "what breaks if
+# I touch that?". Exercises 087-091 all interrogate this one little package.
+# Read it, don't edit it:
+#
+#   app --> lib_a --> core
+#       \-> lib_b --> core, util
+#       \-> assets
+#
+# Each exercise has an answer.query holding ONE query expression, and the
+# runner compares what it prints with expected.txt. Try expressions by hand
+# first, with 'bazel query EXPRESSION', then put the winner in the file.
+
+genrule(
+    name = "core",
+    srcs = ["core.txt"],
+    outs = ["core.out"],
+    cmd = "cp $< $@",
+)
+
+genrule(
+    name = "util",
+    srcs = ["util.txt"],
+    outs = ["util.out"],
+    cmd = "cp $< $@",
+    tags = ["slow"],
+)
+
+genrule(
+    name = "lib_a",
+    srcs = [":core"],
+    outs = ["lib_a.out"],
+    cmd = "cp $< $@",
+)
+
+genrule(
+    name = "lib_b",
+    srcs = [
+        ":core",
+        ":util",
+    ],
+    outs = ["lib_b.out"],
+    cmd = "cat $(SRCS) > $@",
+)
+
+filegroup(
+    name = "assets",
+    srcs = ["logo.txt"],
+)
+
+genrule(
+    name = "app",
+    srcs = [
+        ":assets",
+        ":lib_a",
+        ":lib_b",
+    ],
+    outs = ["app.out"],
+    cmd = "cat $(SRCS) > $@",
+    tags = ["slow"],
+)

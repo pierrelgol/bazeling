@@ -1,0 +1,25 @@
+# Bazel expands $(...) and $x in cmd BEFORE the shell runs it. So the shell
+# only sees a dollar sign if you write two of them:
+#
+#     cmd = "for f in $(SRCS); do echo $$f; done > $@"
+#
+# (here $(SRCS) is Bazel's, $$f becomes the shell's $f.)
+#
+# This command sets a shell variable and then uses it. Bazel will stop you with
+# "'$who' syntax is not supported ... escape the '$' as '$$' if you intended this
+# for the shell". Believe it: it is telling you the cure.
+
+genrule(
+    name = "greet",
+    outs = ["greet.txt"],
+    cmd = "who=world; echo hello $who > $@",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":greet.txt",
+    expected = "hello world\n",
+)

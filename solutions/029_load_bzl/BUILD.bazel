@@ -1,0 +1,31 @@
+# BUILD files are written in Starlark, a small Python-like language. To share
+# code or constants you put them in a ".bzl" file and pull them in with load().
+# The first argument is a label, so everything you learned about labels applies:
+#
+#     ":names.bzl"                    names.bzl in THIS package
+#     "//tools/release:names.bzl"     names.bzl in package tools/release
+#     "@other_repo//pkg:names.bzl"    a file from another repository
+#
+# The rest of the arguments are the names you import. load() goes at the top.
+#
+# Careful: a label points into a *package*, and a package is a directory with
+# a BUILD file. greetings.bzl lives in shared/, which is its own package, so
+# ":greetings.bzl" looks in the wrong place and Bazel says "no such file".
+# Point the load() at the package that really holds it.
+
+load("//exercises/029_load_bzl/shared:greetings.bzl", "GREETING")
+
+genrule(
+    name = "hello",
+    outs = ["hello.txt"],
+    cmd = "echo '" + GREETING + "' > $@",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":hello.txt",
+    expected = "Hello from a .bzl file\n",
+)

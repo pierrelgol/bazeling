@@ -1,0 +1,15 @@
+# Chapter: writing rules. The broken part is in rules.bzl; read the comment
+# at the top of that file.
+
+load(":rules.bzl", "greeting")
+
+greeting(name = "hello")
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test", "run_test")
+
+file_content_test(
+    name = "check",
+    src = ":hello",
+    expected = "hello from a rule\n",
+)

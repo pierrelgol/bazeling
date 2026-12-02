@@ -1,0 +1,27 @@
+# The other way to build strings is str.format(), with {} placeholders:
+#
+#     "{} {}".format("a", "b")              # positional
+#     "{tool} 9".format(tool = "bazel")     # named
+#
+# Every {name} must be supplied, or Bazel says "Missing argument". That makes
+# format() awkward when the text itself needs braces, such as shell's ${VAR},
+# JSON, or the Bazel-flavoured text we write below. A brace you want to keep
+# literally is written twice.
+#
+# The output must contain the text {curly}, braces included. As written,
+# format() thinks {curly} is another placeholder and goes looking for it.
+
+genrule(
+    name = "braces",
+    outs = ["braces.txt"],
+    cmd = "echo '{name} uses {{curly}} braces' > $@".format(name = "bazel"),
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":braces.txt",
+    expected = "bazel uses {curly} braces\n",
+)

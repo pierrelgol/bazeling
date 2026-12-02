@@ -1,0 +1,18 @@
+# The note macro below is called with a text attribute, but macros.bzl does
+# not declare it. Fix macros.bzl.
+
+load(":macros.bzl", "note")
+
+note(
+    name = "hello",
+    text = "typed macros",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":hello.txt",
+    expected = "typed macros\n",
+)

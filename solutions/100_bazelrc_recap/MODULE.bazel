@@ -1,0 +1,7 @@
+# Modules recap: a module() with a name and version, a bazel_dep on a rule
+# module from the registry, and the loads that follow. Those are all fine; the
+# fix is in .bazelrc, which holds the real instructions.
+
+module(name = "recap", version = "1.0.0")
+
+bazel_dep(name = "rules_shell", version = "0.8.0")

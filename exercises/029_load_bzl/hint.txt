@@ -1,0 +1,1 @@
+Spell out the full label of the file, package first: //path/to/package:file.bzl.

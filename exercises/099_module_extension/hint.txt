@@ -1,0 +1,1 @@
+Repos created by an extension stay invisible until you list them with use_repo; the repo's name is in extensions.bzl.

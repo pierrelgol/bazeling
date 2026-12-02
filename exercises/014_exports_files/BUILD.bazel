@@ -1,0 +1,18 @@
+# :sorted reads lib/words.txt, a source file that lib does not share yet.
+# The fix lives in lib/BUILD.bazel; the explanation is at the top of it.
+
+genrule(
+    name = "sorted",
+    srcs = ["//exercises/014_exports_files/lib:words.txt"],
+    outs = ["sorted.txt"],
+    cmd = "sort $< > $@",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":sorted.txt",
+    expected = "apple\nbanana\ncherry\n",
+)

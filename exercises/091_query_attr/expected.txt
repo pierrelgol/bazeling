@@ -1,0 +1,2 @@
+//exercises/087_query_deps:app
+//exercises/087_query_deps:util

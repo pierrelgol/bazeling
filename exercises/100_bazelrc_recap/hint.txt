@@ -1,0 +1,1 @@
+Anything you can type after 'bazel test' can live on a 'test' line in .bazelrc; the config is already defined.

@@ -1,0 +1,9 @@
+# Nested workspaces (exercises with their own MODULE.bazel) are checked from inside their own directory.
+exercises/093_module_name
+exercises/094_rules_shell
+exercises/095_sh_test_data
+exercises/096_rules_cc
+exercises/097_local_override
+exercises/098_repository_rule
+exercises/099_module_extension
+exercises/100_bazelrc_recap

@@ -1,0 +1,31 @@
+# Bazel 9 removed the C++ rules from its core; they live in the module
+# rules_cc (MODULE.bazel already depends on it), and like every rule from a
+# module they must be loaded. The pattern is always the same: a load takes
+# the file's label, then the names you want from it, e.g.
+#     load("@rules_shell//shell:sh_binary.bzl", "sh_binary")
+# rules_cc keeps its everyday rules together in the file cc/defs.bzl.
+#
+# Without the load, cc_library and friends are "removed from Bazel" and the
+# error cheerfully asks for a load() statement. Bring in all three rules this
+# file uses. (You also need a C compiler on your machine; if you build for a
+# living, you probably have one.)
+
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library", "cc_test")
+
+cc_library(
+    name = "greeter",
+    srcs = ["greeter.c"],
+    hdrs = ["greeter.h"],
+)
+
+cc_binary(
+    name = "hello",
+    srcs = ["main.c"],
+    deps = [":greeter"],
+)
+
+cc_test(
+    name = "greeter_test",
+    srcs = ["greeter_test.c"],
+    deps = [":greeter"],
+)

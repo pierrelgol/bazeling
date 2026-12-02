@@ -1,0 +1,1 @@
+One verb is for a single value, the other for a list; the error message names the right one.

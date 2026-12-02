@@ -1,0 +1,25 @@
+# fail("message") stops loading the package with your message. Use it to turn
+# a silent mistake into a loud, clear one: better a red error at load time than
+# a build that quietly produces the wrong thing.
+#
+# greetings.bzl calls fail() for unknown languages. The traceback below shows
+# the chain: first the line in this BUILD file that made the call, then the
+# line in greetings.bzl that gave up, then the message itself. Read bottom to
+# top, then fix the call below. (Macros use fail() to reject bad arguments.)
+
+load(":greetings.bzl", "greeting")
+
+genrule(
+    name = "hello",
+    outs = ["hello.txt"],
+    cmd = "echo '" + greeting("fr") + "' > $@",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":hello.txt",
+    expected = "Bonjour\n",
+)

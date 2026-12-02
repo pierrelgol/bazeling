@@ -1,0 +1,18 @@
+# A *repository rule* builds an external repository (a folder of files with
+# its own BUILD) the first time somebody needs it, and caches it. That is
+# what powers "download this tarball", and you can write your own: defs.bzl
+# has one that writes a BUILD file and a message.txt.
+#
+# In MODULE.bazel, use_repo_rule imports a rule and calling it declares a
+# repository, like a target in a BUILD file. For example, with the stock rule:
+#     http_file = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_file")
+#     http_file(name = "logo", url = "https://example.com/logo.png", sha256 = "...")
+#
+# The import is there but nothing calls it, so BUILD.bazel's @generated is
+# "not visible from main repository". Declare the repository; the name is
+# whatever BUILD.bazel already refers to, and the check below tells you what
+# message the file should contain.
+
+module(name = "repo_rule_demo", version = "1.0.0")
+
+generated_repo = use_repo_rule("//:defs.bzl", "generated_repo")

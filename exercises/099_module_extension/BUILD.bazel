@@ -1,0 +1,15 @@
+genrule(
+    name = "copy",
+    srcs = ["@picked//:fruit.txt"],
+    outs = ["copy.txt"],
+    cmd = "cp $< $@",
+)
+
+# ---- Do not edit below this line ----
+load(":check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":copy.txt",
+    expected = "red apple\n",
+)

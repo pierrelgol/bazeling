@@ -1,0 +1,33 @@
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
+
+config_setting(
+    name = "shout",
+    define_values = {"greeting": "shout"},
+)
+
+genrule(
+    name = "greeting",
+    outs = ["greeting.txt"],
+    cmd = select({
+        ":shout": "echo HELLO > $@",
+        "//conditions:default": "echo hello > $@",
+    }),
+)
+
+sh_test(
+    name = "env_test",
+    srcs = ["env_test.sh"],
+    env = select({
+        ":shout": {"GREETING": "HELLO"},
+        "//conditions:default": {"GREETING": "hello"},
+    }),
+)
+
+# ---- Do not edit below this line ----
+load(":check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":greeting.txt",
+    expected = "HELLO\n",
+)

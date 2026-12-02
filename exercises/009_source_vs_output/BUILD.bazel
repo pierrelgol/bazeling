@@ -1,0 +1,25 @@
+# Sources are read-only: Bazel never edits a file in place. Every file in a
+# build is either a source (checked in next to BUILD.bazel) or an output
+# (produced by exactly one target), and one name cannot be both. This is also
+# why Bazel can cache so aggressively: your files never change under its feet.
+#
+# This genrule wants to turn data.txt into an upper-case version, but it
+# writes its answer to the very name it reads, and Bazel stops with
+# "has file 'data.txt' as both an input and an output".
+# Give the output a new name. The check below reads loud.txt.
+
+genrule(
+    name = "copy",
+    srcs = ["data.txt"],
+    outs = ["data.txt"],
+    cmd = "tr a-z A-Z < $< > $@",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":loud.txt",
+    expected = "PRECIOUS\n",
+)

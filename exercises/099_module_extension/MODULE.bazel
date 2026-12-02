@@ -1,0 +1,18 @@
+# A *module extension* is a repository rule's big sibling: Starlark that runs
+# during module resolution, reads "tags" written in MODULE.bazel, and creates
+# repositories from them. pip and maven work this way: your requirements go in
+# as tags, a dozen repositories come out. extensions.bzl has a toy.
+#
+# use_extension gets the extension; fruits.pick(...) writes a tag. The repos it
+# creates are NOT automatically visible: a module sees only the ones it lists
+# with use_repo, which keeps you from depending on an extension's internals by
+# accident. A familiar example:
+#     use_repo(pip, "pypi")
+#
+# The tag is written and the extension runs, but BUILD.bazel's @picked is "not
+# visible from main repository". Make it visible.
+
+module(name = "extension_demo", version = "1.0.0")
+
+fruits = use_extension("//:extensions.bzl", "fruits")
+fruits.pick(color = "red")

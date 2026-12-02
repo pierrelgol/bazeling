@@ -1,0 +1,18 @@
+# The broken part is in rules.bzl. Read the comment at the top of that file.
+
+load(":rules.bzl", "fill")
+
+fill(
+    name = "letter",
+    template = "template.txt",
+    who = "Ada",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test", "run_test")
+
+file_content_test(
+    name = "check",
+    src = ":letter",
+    expected = "Hello, Ada! You are using Bazel.\n",
+)

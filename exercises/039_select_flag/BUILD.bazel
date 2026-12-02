@@ -1,0 +1,41 @@
+# select() picks a value depending on the build configuration, a bit like an
+# #ifdef that Bazel resolves for you. Its keys are config_setting targets, and
+# a config_setting matches on a native flag:
+#
+#     config_setting(name = "opt", values = {"compilation_mode": "opt"})
+#
+# (that is "bazel build -c opt"), or on a user-defined value:
+#
+#     config_setting(name = "fast", define_values = {"mode": "fast"})
+#
+# (that is "bazel build --define mode=fast"). "//conditions:default" is the
+# fallback when nothing else matches.
+#
+# Watch out: select() never errors when your condition is wrong, it just picks
+# the default branch and you get "slow and careful" with a straight face. Tests
+# run in Bazel's default compilation mode, "fastbuild", and we want the
+# fastbuild message. A name is only a name; make the config_setting match what
+# its name promises.
+
+config_setting(
+    name = "is_fastbuild",
+    values = {"compilation_mode": "opt"},
+)
+
+genrule(
+    name = "mode",
+    outs = ["mode.txt"],
+    cmd = select({
+        ":is_fastbuild": "echo fast and loose > $@",
+        "//conditions:default": "echo slow and careful > $@",
+    }),
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":mode.txt",
+    expected = "fast and loose\n",
+)

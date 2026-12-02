@@ -1,0 +1,45 @@
+# alias() gives a second name to an existing target. Everyone depends on the
+# stable name, and you decide which real target hides behind it, so you can
+# swap implementations (or migrate from v1 to v2) without chasing down
+# every user:
+#
+#     alias(name = "stable", actual = ":implementation")
+#
+# An alias is not a copy: building :current builds whatever it points to.
+#
+# :announce uses :current, and we have shipped version 2. :current still
+# points at the old one. Don't touch :announce; sparing it is the whole point
+# of having an alias.
+
+genrule(
+    name = "v1",
+    outs = ["v1.txt"],
+    cmd = "echo 'version 1' > $@",
+)
+
+genrule(
+    name = "v2",
+    outs = ["v2.txt"],
+    cmd = "echo 'version 2' > $@",
+)
+
+alias(
+    name = "current",
+    actual = ":v1",
+)
+
+genrule(
+    name = "announce",
+    srcs = [":current"],
+    outs = ["announce.txt"],
+    cmd = "cat $< > $@",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":announce.txt",
+    expected = "version 2\n",
+)

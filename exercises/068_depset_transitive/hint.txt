@@ -1,0 +1,1 @@
+transitive wants a list of depsets: one per dep, each taken from that dep's NamesInfo.

@@ -1,0 +1,1 @@
+Same shape as the macros before it: one genrule, named name, with the output and visibility wired up. Only the cmd is new.

@@ -1,0 +1,1 @@
+Find the smallest timeout in the table that grants at least 300 seconds.

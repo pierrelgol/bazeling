@@ -1,0 +1,1 @@
+The provider should carry the depset exactly as built; only _report_impl may flatten.

@@ -1,0 +1,1 @@
+Loop over the dict's (key, value) pairs instead of its keys; the comment names the method.

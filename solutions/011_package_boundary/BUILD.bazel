@@ -1,0 +1,31 @@
+# Welcome to chapter two: packages. A package is a directory with a
+# BUILD.bazel file, and each one is a little country with its own border. A
+# directory below it that has its own BUILD.bazel is a DIFFERENT package, so
+# a path like "lib/data.txt" tries to wave through customs and Bazel says no
+# ("is a subpackage; perhaps you meant to put the colon here").
+#
+# Across the border you ask for a target by its full label:
+#
+#     //path/to/package:target_name
+#
+# The path starts at the workspace root (the "//"), the name after the colon
+# is the target. Say a package fruit/ made a target "apple": it is //fruit:apple.
+#
+# lib/BUILD.bazel produces data.txt. Make :report read it from here.
+# (lib already says who may use it; the next exercises explain that line.)
+
+genrule(
+    name = "report",
+    srcs = ["//exercises/011_package_boundary/lib:data"],
+    outs = ["report.txt"],
+    cmd = "tr a-z A-Z < $< > $@",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":report.txt",
+    expected = "FROM LIB\n",
+)

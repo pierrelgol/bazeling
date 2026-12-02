@@ -1,0 +1,33 @@
+# Once a .bzl file has been loaded, everything it defines is frozen: its lists
+# cannot be appended to and its dicts cannot be changed. Otherwise one BUILD
+# file could quietly change what every other BUILD file loading the same
+# constant sees. (Bazel may even load them in parallel.)
+#
+# You are still free to build a NEW value from a frozen one: sorted(NAMES)
+# returns a fresh list, and so does NAMES + ["z"]. A fresh list is yours, and
+# yours is not frozen.
+#
+# Below, ALL is just another name for the frozen SOURCES list, so append()
+# fails with "trying to mutate a frozen list value". Make ALL an independent list
+# before changing it.
+
+load(":sources.bzl", "SOURCES")
+
+ALL = list(SOURCES)
+ALL.append("c.txt")
+
+genrule(
+    name = "joined",
+    srcs = ALL,
+    outs = ["joined.txt"],
+    cmd = "cat $(SRCS) > $@",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":joined.txt",
+    expected = "a\nb\nc\n",
+)

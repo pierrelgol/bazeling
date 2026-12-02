@@ -1,0 +1,1 @@
+OutputGroupInfo takes its group names as keyword arguments, and the readers ask for a group called names.

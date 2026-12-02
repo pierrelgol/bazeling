@@ -1,0 +1,20 @@
+# The broken part is in rules.bzl. Read the comment at the top of that file.
+
+load(":rules.bzl", "greeter")
+
+greeter(
+    name = "hello",
+    settings = {
+        "GREETING": "Hello",
+        "AUDIENCE": "build farm",
+    },
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":hello",
+    expected = "Hello, build farm!\n",
+)

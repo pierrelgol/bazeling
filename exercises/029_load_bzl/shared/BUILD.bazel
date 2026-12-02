@@ -1,0 +1,2 @@
+# This file is why shared/ counts as a package of its own, and so as a place
+# you can load from. It needs no targets.

@@ -1,0 +1,23 @@
+# The rules live in defs.bzl, and that is where the fix goes.
+load(":defs.bzl", "app", "lib")
+
+lib(name = "core")
+
+lib(name = "extras")
+
+app(
+    name = "app",
+    libs = [
+        ":core",
+        ":extras",
+    ],
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":app",
+    expected = "core\nextras\n",
+)

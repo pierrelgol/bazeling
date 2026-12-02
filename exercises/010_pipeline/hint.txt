@@ -1,0 +1,1 @@
+Same shape as :sorted, but its input is a target (:sorted) instead of a file.

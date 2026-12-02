@@ -1,0 +1,1 @@
+Label attributes (attr.label, attr.label_list) accept an aspects list, and the aspect is a value defined earlier in the file.

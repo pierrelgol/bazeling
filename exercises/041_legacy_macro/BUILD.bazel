@@ -1,0 +1,20 @@
+# Chapter: macros. A macro is a function that creates targets, so you write
+# a pattern once and stamp it out many times.
+#
+# macros.bzl defines shout(), which does not load yet. Fix macros.bzl.
+
+load(":macros.bzl", "shout")
+
+shout(
+    name = "hello",
+    text = "hello macros",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":hello.txt",
+    expected = "HELLO MACROS\n",
+)

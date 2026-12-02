@@ -1,0 +1,30 @@
+load(":defs.bzl", "budget_test")
+
+# Every test has a size (small, medium, large, enormous) and a timeout:
+#
+#     short = 60 s    moderate = 300 s    long = 900 s    eternal = 3600 s
+#
+# A test that runs past its timeout is killed and reported as TIMEOUT. If you
+# only set size, the timeout follows it (small is short, medium is moderate,
+# large is long, enormous is eternal). The timeout attribute says it directly:
+#
+#     some_test(name = "slow", size = "large", timeout = "long")
+#
+# Timeouts are a safety net against hangs, so pick the smallest one that fits:
+# an "eternal" test that deadlocks wastes an hour of your CI before anyone knows.
+#
+# budget_test (see defs.bzl) fails unless Bazel allows it at least 300 seconds,
+# which is what our imaginary integration job needs. Read the output, then give
+# it a fitting timeout.
+
+budget_test(
+    name = "integration_job",
+    timeout = "moderate",
+)
+
+# ---- Do not edit below this line ----
+
+test_suite(
+    name = "check",
+    tests = [":integration_job"],
+)

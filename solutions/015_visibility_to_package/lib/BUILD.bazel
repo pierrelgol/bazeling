@@ -1,0 +1,19 @@
+# "Public" is often too generous. Visibility can name exactly who gets in:
+#
+#     visibility = ["//shop/checkout:__pkg__"]        # exactly that package
+#     visibility = ["//shop/checkout:__subpackages__"] # it and everything below
+#
+# A package is named by its path from the workspace root. The visibility error
+# tells you who knocked: "not visible from target '//a/b:thing'" means the
+# package asking is //a/b (the part before the colon).
+#
+# :token is only open to a package called "other". But the one that needs it is
+# the app package, and "other" does not even exist. Let app in, and keep
+# everybody else out: reaching for public would pass, and defeat the purpose.
+
+genrule(
+    name = "token",
+    outs = ["token.txt"],
+    cmd = "echo granted > $@",
+    visibility = ["//exercises/015_visibility_to_package/app:__pkg__"],
+)

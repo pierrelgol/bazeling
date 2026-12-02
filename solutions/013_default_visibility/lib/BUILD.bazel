@@ -1,0 +1,31 @@
+# Writing "visibility" on every single target gets old fast. package() sets a
+# default for all the targets of one BUILD file; a target's own visibility
+# still wins over it:
+#
+#     package(default_visibility = ["//some:__pkg__"])
+#
+# By convention it goes at the very top, before any rule. (Be careful with
+# the broadest default: it is also the most permissive one.)
+#
+# The three targets below are all needed by :all_three in the parent package.
+# Open them all with ONE line instead of three.
+
+package(default_visibility = ["//visibility:public"])
+
+genrule(
+    name = "one",
+    outs = ["one.txt"],
+    cmd = "echo 1 > $@",
+)
+
+genrule(
+    name = "two",
+    outs = ["two.txt"],
+    cmd = "echo 2 > $@",
+)
+
+genrule(
+    name = "three",
+    outs = ["three.txt"],
+    cmd = "echo 3 > $@",
+)

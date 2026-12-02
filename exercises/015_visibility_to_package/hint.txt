@@ -1,0 +1,1 @@
+The error says which target was refused. The package to allow is the part of its label before the colon, followed by :__pkg__.

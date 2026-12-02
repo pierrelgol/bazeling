@@ -1,0 +1,1 @@
+filegroup has an attribute that selects an output group by name; the group's name is in defs.bzl.

@@ -1,0 +1,1 @@
+glob() takes exclude = [...]. There are two secret files, so use a pattern with a "*" rather than one name.

@@ -1,0 +1,14 @@
+# Plain source files are private to their package too. Bazel's error even
+# suggests the cure, which is why reading errors to the end pays off.
+#
+# To share a file with other packages, the package that owns it must export it:
+#
+#     exports_files(["recipes.txt"])
+#
+# Without a "visibility" argument the exported files are visible to everyone.
+# Add one if you want to restrict them (see the next exercise).
+#
+# This package has no targets, only the source file words.txt, which
+# :sorted in the parent package reads. Share it.
+
+exports_files(["words.txt"])

@@ -1,0 +1,36 @@
+# Chaining genrules means feeding one rule's outputs to the next. Bazel builds
+# a graph from what you declare, so every target whose file you mention with
+# $(location ...) must also be listed as a prerequisite (srcs, or tools for
+# programs). Otherwise Bazel has no reason to build it first, and the sandbox
+# would not contain the file anyway. Declaring is how the graph gets its edges.
+#
+# :joined glues the outputs of :left and :right with paste (a "+" between
+# them). The error will name the label that went missing. Bring it along.
+
+genrule(
+    name = "left",
+    outs = ["left.txt"],
+    cmd = "echo left > $@",
+)
+
+genrule(
+    name = "right",
+    outs = ["right.txt"],
+    cmd = "echo right > $@",
+)
+
+genrule(
+    name = "joined",
+    srcs = [":left"],
+    outs = ["joined.txt"],
+    cmd = "paste -d+ $(location :left) $(location :right) > $@",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":joined.txt",
+    expected = "left+right\n",
+)

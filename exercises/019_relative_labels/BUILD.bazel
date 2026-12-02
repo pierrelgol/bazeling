@@ -1,0 +1,9 @@
+# This package offers :shared. The one that needs it is in sub/BUILD.bazel,
+# which is where the fix and the explanation live.
+
+genrule(
+    name = "shared",
+    outs = ["shared.txt"],
+    cmd = "echo 'shared data' > $@",
+    visibility = ["//visibility:public"],
+)

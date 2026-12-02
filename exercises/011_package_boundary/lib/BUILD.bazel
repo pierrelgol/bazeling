@@ -1,0 +1,6 @@
+genrule(
+    name = "data",
+    outs = ["data.txt"],
+    cmd = "echo 'from lib' > $@",
+    visibility = ["//visibility:public"],
+)

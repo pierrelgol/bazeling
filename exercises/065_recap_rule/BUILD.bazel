@@ -1,0 +1,21 @@
+# The broken part is in rules.bzl. Read the comment at the top of that file.
+
+load(":rules.bzl", "bundle")
+
+bundle(
+    name = "release",
+    banner = "== release notes ==",
+    srcs = [
+        "intro.txt",
+        "changes.txt",
+    ],
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test", "run_test")
+
+file_content_test(
+    name = "check",
+    src = ":release",
+    expected = "== release notes ==\nintro\nchanges\n",
+)

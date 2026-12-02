@@ -1,0 +1,14 @@
+genrule(
+    name = "identity",
+    outs = ["identity.txt"],
+    cmd = "echo '%s %s' > $@" % (module_name(), module_version()),
+)
+
+# ---- Do not edit below this line ----
+load(":check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":identity.txt",
+    expected = "demo 1.0.0\n",
+)

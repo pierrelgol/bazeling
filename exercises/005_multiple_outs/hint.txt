@@ -1,0 +1,1 @@
+The error names the output that was never written. Add a second command to the same cmd that writes it.

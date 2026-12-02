@@ -1,0 +1,1 @@
+A filegroup named docs, a glob with an exclude, and a visibility so app may use it. All three came up in this chapter.

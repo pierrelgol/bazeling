@@ -1,0 +1,1 @@
+One package() call at the top of lib/BUILD.bazel, with the same visibility value you used in the previous exercise.

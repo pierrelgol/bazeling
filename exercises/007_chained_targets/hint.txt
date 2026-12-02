@@ -1,0 +1,1 @@
+The command mentions :lower, but :upper never declared it as an input. srcs is where dependencies go.

@@ -1,0 +1,45 @@
+# Chapter recap. A select() where no key matches is not "empty", it is an
+# error: Bazel refuses to guess what you meant. The special key
+# "//conditions:default" matches when nothing else does, so a select survives
+# values nobody planned for. For example:
+#     srcs = select({":on_linux": ["a.c"], "//conditions:default": ["b.c"]})
+#
+# The flavor here is "mint", and neither branch has ever met a mint. Bazel
+# itself asks "Would a default condition help?". It would. The check below
+# says what a flavor of no particular opinion should print.
+
+load(":defs.bzl", "flavor")
+
+flavor(
+    name = "flavor",
+    build_setting_default = "mint",
+)
+
+config_setting(
+    name = "is_vanilla",
+    flag_values = {":flavor": "vanilla"},
+)
+
+config_setting(
+    name = "is_chocolate",
+    flag_values = {":flavor": "chocolate"},
+)
+
+genrule(
+    name = "description",
+    outs = ["description.txt"],
+    cmd = select({
+        ":is_vanilla": "echo white > $@",
+        ":is_chocolate": "echo brown > $@",
+        "//conditions:default": "echo plain > $@",
+    }),
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":description",
+    expected = "plain\n",
+)

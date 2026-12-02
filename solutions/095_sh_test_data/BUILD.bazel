@@ -1,0 +1,25 @@
+# A test runs inside a tidy directory of "runfiles": its own script plus
+# whatever it declared it needs at runtime. Anything else is simply not there,
+# even if Bazel builds it elsewhere in the same invocation. Real-world version:
+# a test that works on your machine because some file happened to exist, and
+# fails in CI because nobody told Bazel.
+#
+# sh_binary makes a runnable script target; a test finds it in its working
+# directory as ./greet (compare 'srcs', which is for what the rule itself
+# processes). The test below runs ./greet but never declared the need, and
+# says "No such file or directory". Give :greet to the test as a runtime
+# dependency.
+
+load("@rules_shell//shell:sh_binary.bzl", "sh_binary")
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
+
+sh_binary(
+    name = "greet",
+    srcs = ["greet.sh"],
+)
+
+sh_test(
+    name = "greet_test",
+    srcs = ["greet_test.sh"],
+    data = [":greet"],
+)

@@ -1,0 +1,26 @@
+# Rules often make more than their main product: debug symbols, docs, lint
+# reports. Those travel in named OUTPUT GROUPS (see OutputGroupInfo in
+# defs.bzl). They are not part of the default outputs, and you can ask for one
+# on the command line (bazel build --output_groups=docs //...) or, in a BUILD
+# file, from rules that know how to select a group.
+#
+# :tool has a default output (the binary) and a "docs" group (the manual).
+# :manual is meant to hold only the manual, but as written it just forwards the
+# default outputs, so the check reads "binary". Make the filegroup pick the group.
+load(":defs.bzl", "tool")
+
+tool(name = "tool")
+
+filegroup(
+    name = "manual",
+    srcs = [":tool"],
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":manual",
+    expected = "manual\n",
+)

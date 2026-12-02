@@ -1,0 +1,30 @@
+# Starlark has no "for" statement at the top level of a file, but list
+# comprehensions work everywhere. They build a new list from an old one and may
+# end with an "if" to keep only the items that pass a test:
+#
+#     [path.lower() for path in PATHS if path.endswith(".txt")]
+#
+# Remember the shape: [what_to_produce for item in items if keep_this_item].
+#
+# We want only the names longer than four letters, shouted. Right now every
+# name, even poor little "pi", makes it through. The diff in the output shows
+# the extra lines with a plus. Add the filter.
+
+NAMES = ["alpha", "beta", "gamma", "pi"]
+
+SHOUTED = [name.upper() for name in NAMES if len(name) > 4]
+
+genrule(
+    name = "shouted",
+    outs = ["shouted.txt"],
+    cmd = "printf '%s\\n' " + " ".join(SHOUTED) + " > $@",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":shouted.txt",
+    expected = "ALPHA\nGAMMA\n",
+)

@@ -1,0 +1,43 @@
+# config_setting can look at two kinds of flags:
+#   values      = {...}  native Bazel flags, by name (e.g. "cpu", "compilation_mode")
+#   flag_values = {...}  user-defined build settings, by LABEL
+# Why a label? Anyone can define a setting called "color" in their own package,
+# so the name alone would be ambiguous; the label says which one you mean.
+#
+# Both conditions below look for our own :flavor setting through values, which
+# only knows native flags: Bazel complains "unknown option: 'flavor'". Match
+# the setting the proper way (the default flavor is vanilla, so :is_vanilla wins).
+load(":defs.bzl", "flavor")
+
+flavor(
+    name = "flavor",
+    build_setting_default = "vanilla",
+)
+
+config_setting(
+    name = "is_vanilla",
+    flag_values = {":flavor": "vanilla"},
+)
+
+config_setting(
+    name = "is_chocolate",
+    flag_values = {":flavor": "chocolate"},
+)
+
+genrule(
+    name = "description",
+    outs = ["description.txt"],
+    cmd = select({
+        ":is_vanilla": "echo white > $@",
+        ":is_chocolate": "echo brown > $@",
+    }),
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":description",
+    expected = "white\n",
+)

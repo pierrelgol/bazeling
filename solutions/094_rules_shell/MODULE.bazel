@@ -1,0 +1,19 @@
+# Bazel 9 ships without sh_test, cc_library and friends: rules now live in
+# *modules* you depend on explicitly. A bazel_dep names a module and a version
+# from the Bazel Central Registry (BCR). A project that wants the skylib
+# helpers, for example, writes
+#     bazel_dep(name = "bazel_skylib", version = "1.8.2")
+# and can then load("@bazel_skylib//lib:paths.bzl", "paths"): the word after
+# the @ in a load is the module's name.
+#
+# BUILD.bazel here loads sh_test from @rules_shell, and Bazel answers "No
+# repository visible as '@rules_shell'": this module never declared it, and
+# nothing is visible that you did not ask for. Declare it. (The first run
+# downloads from the registry, so it needs network.)
+
+module(
+    name = "shell_demo",
+    version = "1.0.0",
+)
+
+bazel_dep(name = "rules_shell", version = "0.8.0")

@@ -1,0 +1,17 @@
+# The macro is called once and still fails to build. Read macros.bzl.
+
+load(":macros.bzl", "loud")
+
+loud(
+    name = "hello",
+    text = "enforced naming",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":hello.txt",
+    expected = "ENFORCED NAMING\n",
+)

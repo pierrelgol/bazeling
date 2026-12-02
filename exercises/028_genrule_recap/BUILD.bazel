@@ -1,0 +1,21 @@
+# Chapter recap: glob + tools + $(execpath) + $(SRCS).
+#
+# summarize.sh prints "<file name>: <line count>" for every path it is given.
+# Write the genrule :report that runs it, as a tool, over all the .txt files
+# in data/ and writes report.txt. data/ is a plain directory with no BUILD file
+# of its own, so this package's glob can see into it.
+#
+# Until you do, the check complains about a "missing input file report.txt":
+# that is Bazel saying nobody produces the file the test wants. A missing
+# target and a missing file look alike from the test's side.
+
+# Write the :report genrule here.
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":report.txt",
+    expected = "one.txt: 1\ntwo.txt: 3\n",
+)

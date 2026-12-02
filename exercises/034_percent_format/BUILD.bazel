@@ -1,0 +1,24 @@
+# The % operator fills placeholders in a string: %s for any value as text, %d
+# for an integer (and %% for a literal percent sign). With several placeholders
+# the right-hand side is a tuple, one value per placeholder, in order:
+#
+#     "%s is %d years old" % ("Gandalf", 2019)
+#
+# It is the most common way .bzl files build commands and messages. The
+# template below has two placeholders but is handed a single bare string, so
+# Bazel complains it ran out of arguments. The check wants "Bazel version 9".
+
+genrule(
+    name = "version",
+    outs = ["version.txt"],
+    cmd = "echo '%s version %d' > $@" % "Bazel",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":version.txt",
+    expected = "Bazel version 9\n",
+)

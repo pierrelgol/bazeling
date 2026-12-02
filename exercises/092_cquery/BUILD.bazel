@@ -1,0 +1,33 @@
+# 'bazel query' sees the graph BEFORE select() is resolved, so it lists every
+# branch. 'bazel cquery' (configurable query) works on the configured graph:
+# select() has already been decided with the flags you give, so only the
+# branch that is really used remains. A genrule can look innocent in query
+# and very different in cquery, which is why "why is this file in my build?"
+# questions end up here.
+#
+# message picks fast.txt or slow.txt. Compare by hand:
+#   bazel query  'deps(//exercises/092_cquery:message)'                 lists both
+#   bazel cquery 'deps(//exercises/092_cquery:message)'                 lists one
+#   bazel cquery --define=mode=fast 'deps(//exercises/092_cquery:message)'
+# cquery results carry the configuration in parentheses; source files have none
+# and print "(null)". Expect platform and toolchain noise too: it is part of
+# the configured graph.
+#
+# Goal: only this package's source files that :message really uses by default.
+# kind() you know; filter(regex, set) keeps the labels matching a regex, as in
+# filter("\\.proto$", set).
+
+config_setting(
+    name = "fast_mode",
+    define_values = {"mode": "fast"},
+)
+
+genrule(
+    name = "message",
+    srcs = select({
+        ":fast_mode": ["fast.txt"],
+        "//conditions:default": ["slow.txt"],
+    }),
+    outs = ["message.out"],
+    cmd = "cp $< $@",
+)

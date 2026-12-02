@@ -1,0 +1,34 @@
+# A filegroup gives one name to a bunch of files, so other targets can depend
+# on the whole bunch with a single label. Think playlist: one title, many tracks.
+#
+# Labels: "//path/to/package:target" is the full spelling. Inside the same
+# package ":target" is enough, and a file in the package is just "file.txt".
+#
+# Here the check glues together the files of ":poem" and compares the result
+# with a very short poem. Our poet only listed one verse, though line2.txt is
+# sitting right next to line1.txt. Bazel only knows about files you tell it
+# about: being in the folder does not make a file part of the build.
+# Finish the poem (mind the order; the files are glued in the order listed).
+
+filegroup(
+    name = "poem",
+    srcs = [
+        "line1.txt",
+    ],
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+genrule(
+    name = "joined",
+    srcs = [":poem"],
+    outs = ["joined.txt"],
+    cmd = "cat $(SRCS) > $@",
+)
+
+file_content_test(
+    name = "check",
+    src = ":joined.txt",
+    expected = "Roses are red,\nBazel is fast.\n",
+)

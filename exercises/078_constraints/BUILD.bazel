@@ -1,0 +1,58 @@
+# Platforms answer "what am I building FOR?". A constraint_setting is a
+# question ("how fast is the machine?"), each constraint_value is one possible
+# answer, and a platform() lists its answers. A config_setting with
+# constraint_values matches when the target platform gave those answers, so
+# select() can branch on them. This is how real builds pick Linux-vs-macOS code.
+#
+# Here we build for the default platform, which has never heard of "speed", so
+# neither is_slow nor is_fast matches and select() fails. A constraint_setting
+# can name a default answer that applies to every platform that stays silent.
+# Make "slow" that answer. Afterwards, bazel build --platforms=//exercises/078_constraints:rocket
+# //exercises/078_constraints:pace flips the result to "zoom".
+
+constraint_setting(
+    name = "speed",
+)
+
+constraint_value(
+    name = "slow",
+    constraint_setting = ":speed",
+)
+
+constraint_value(
+    name = "fast",
+    constraint_setting = ":speed",
+)
+
+platform(
+    name = "rocket",
+    constraint_values = [":fast"],
+)
+
+config_setting(
+    name = "is_slow",
+    constraint_values = [":slow"],
+)
+
+config_setting(
+    name = "is_fast",
+    constraint_values = [":fast"],
+)
+
+genrule(
+    name = "pace",
+    outs = ["pace.txt"],
+    cmd = select({
+        ":is_slow": "echo crawl > $@",
+        ":is_fast": "echo zoom > $@",
+    }),
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":pace",
+    expected = "crawl\n",
+)

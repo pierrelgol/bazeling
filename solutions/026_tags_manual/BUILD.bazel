@@ -1,0 +1,37 @@
+load("//internal:check.bzl", "file_content_test")
+
+# tags are free-form labels on a target. A few have a meaning to Bazel:
+#
+#     manual     leave the target out of wildcards (//..., :all); it is built
+#                or tested only when named explicitly
+#     local      don't sandbox it
+#     no-remote  don't run it remotely
+#
+# Real projects have tests that cannot pass everywhere: they need a network,
+# a GPU, or a database someone forgot to start. Deleting them loses the test;
+# leaving them red teaches everyone to ignore red.
+#
+# "needs_internet" stands for such a test (it expects a response that this
+# offline sandbox never produces). Keep it in the file, but stop the default
+# run from tripping over it. You can still run it by name when online.
+
+genrule(
+    name = "offline",
+    outs = ["offline.txt"],
+    cmd = "echo 'no network here' > $@",
+)
+
+file_content_test(
+    name = "needs_internet",
+    src = ":offline.txt",
+    expected = "response from the internet\n",
+    tags = ["manual"],
+)
+
+# ---- Do not edit below this line ----
+
+file_content_test(
+    name = "check",
+    src = ":offline.txt",
+    expected = "no network here\n",
+)

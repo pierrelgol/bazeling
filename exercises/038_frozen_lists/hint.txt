@@ -1,0 +1,1 @@
+A new name is not a new list. Create a copy of SOURCES first, then append to the copy.

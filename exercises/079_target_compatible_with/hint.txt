@@ -1,0 +1,1 @@
+Use the target_compatible_with attribute on :fast_only and list the constraint value it requires.

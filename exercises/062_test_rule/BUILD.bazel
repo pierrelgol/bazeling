@@ -1,0 +1,14 @@
+# The broken part is in rules.bzl. Read the comment at the top of that file.
+
+load(":rules.bzl", "equal_test")
+
+equal_test(
+    name = "strings_match_test",
+    actual = "bazel",
+    expected = "bazel",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test", "run_test")
+
+# The test above is its own check: "bazel test" runs it and it must pass.

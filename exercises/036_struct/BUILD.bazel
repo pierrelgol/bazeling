@@ -1,0 +1,26 @@
+# struct() bundles named values: struct(name = "bazel", major = 9). tool.bzl
+# defines one (struct() is not available in BUILD files themselves, only in .bzl).
+#
+# Read fields with a dot: TOOL.name. A struct is not a dict, so square brackets
+# do not work on it ("type 'struct' has no operator [](string)"), and it is
+# immutable. Rules and providers use structs-like objects all the time, so you
+# will meet this dot syntax again, mostly while reading other people's rules.
+#
+# Fix the field access below.
+
+load(":tool.bzl", "TOOL")
+
+genrule(
+    name = "tool",
+    outs = ["tool.txt"],
+    cmd = "echo '" + TOOL["name"] + " " + str(TOOL.major) + "' > $@",
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":tool.txt",
+    expected = "bazel 9\n",
+)

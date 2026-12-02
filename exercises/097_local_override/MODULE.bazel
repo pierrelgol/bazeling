@@ -1,0 +1,17 @@
+# Not every module lives in a registry. When you develop two modules side by
+# side, or carry a patched fork, you point Bazel at your own copy with an
+# *override*. Only the root module's overrides count; dependencies cannot
+# redirect each other. Flavours include
+#     git_override(module_name = "toolbox", remote = "https://example.com/toolbox.git", commit = "abc123")
+# and archive_override or single_version_override.
+#
+# Here bazel_dep asks for greeter 1.0.0, which no registry has ever heard of:
+# "module greeter@1.0.0 not found in registries". The module itself sits in
+# the folder greeter/ next to this file, complete with its own MODULE.bazel
+# (and a line in .bazelignore, so this module does not also try to build that
+# folder as one of its own packages). Pick the override that points at a
+# directory on disk.
+
+module(name = "app", version = "1.0.0")
+
+bazel_dep(name = "greeter", version = "1.0.0")

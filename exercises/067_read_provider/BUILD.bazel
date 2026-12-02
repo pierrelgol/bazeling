@@ -1,0 +1,29 @@
+# The rules live in defs.bzl, and that is where the fix goes.
+load(":defs.bzl", "shout", "source")
+
+source(
+    name = "first",
+    text = "build",
+)
+
+source(
+    name = "second",
+    text = "with providers",
+)
+
+shout(
+    name = "loud",
+    deps = [
+        ":first",
+        ":second",
+    ],
+)
+
+# ---- Do not edit below this line ----
+load("//internal:check.bzl", "file_content_test")
+
+file_content_test(
+    name = "check",
+    src = ":loud",
+    expected = "BUILD WITH PROVIDERS\n",
+)

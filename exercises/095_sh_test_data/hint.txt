@@ -1,0 +1,1 @@
+The attribute for files a rule needs only at runtime is called data.
